@@ -28,6 +28,10 @@ The append-only arrays make receipt lookup deterministic. They also mean storage
 
 `GasRecorded` carries the user, the incremental gas amount, the cumulative gas total, and the timestamp. `RefundPaid` carries the receipt id, the gas amount consumed, the value paid, and the timestamp. Off-chain indexers can reconstruct balances from these two events plus `PoolFunded` and `PoolWithdrawn`.
 
+## Event replay
+
+An indexer can rebuild an account by summing `GasRecorded.gasAmount` for the user and subtracting `RefundPaid.gasAmount` for the same user. `refundedWei` should equal the sum of `RefundPaid.refundAmount`. The receipt id is the array index at emission time.
+
 ## Operational bounds
 
 `maxGasPerRecord` limits single-call reporting. `maxRefundPerCall` limits value movement per refund. The admin can pause recording and refunds without pausing funding. The admin is immutable; a replacement pool requires a new deployment.
